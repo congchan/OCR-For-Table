@@ -60,7 +60,7 @@ def run(SecretId, SecretKey, files):
         req = models.TableOCRRequest()
         for img_file in files:
             image_base64 = encode_image(img_file)
-            params = '{"ImageBase64":"{}"}'.format(image_base64)
+            params = json.dumps({"ImageBase64": image_base64})
             print(params)
             req.from_json_string(params)
             resp = client.TableOCR(req)
